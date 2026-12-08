@@ -1,0 +1,32 @@
+@import 'tailwindcss';
+/* ===== FlyonUI: komponen siap pakai di atas Tailwind ===== */
+@plugin "flyonui";
+
+/* Warna tema: hijau (daun), merah (cabai), kuning (peringatan) */
+@plugin "flyonui/theme" {
+    name: "light";
+    default: true;
+    --color-primary: oklch(59.6% 0.145 163.225);
+    /* hijau (emerald-600) */
+    --color-primary-content: oklch(100% 0 0);
+    --color-secondary: oklch(57.7% 0.245 27.325);
+    /* merah cabai (red-600) */
+    --color-secondary-content: oklch(100% 0 0);
+    --color-accent: oklch(82.8% 0.189 84.429);
+    /* kuning (amber-400) */
+    --color-accent-content: oklch(27.9% 0.077 45.635);
+}
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Sembunyikan elemen ber-atribut x-cloak sebelum Alpine siap */
+[x-cloak] {
+    display: none !important;
+}
