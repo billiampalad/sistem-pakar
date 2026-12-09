@@ -2,6 +2,7 @@
 use App\Http\Controllers\Admin\AturanController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\GejalaController;
+use App\Http\Controllers\Admin\KonsultasiController;
 use App\Http\Controllers\Admin\PenyakitController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\KioskController;
@@ -33,4 +34,10 @@ Route::middleware(['auth', 'role:admin'])
         Route::resource('penyakit', PenyakitController::class)->except('show');
         Route::resource('gejala', GejalaController::class)->except('show');
         Route::resource('aturan', AturanController::class)->except('show');
+        // Riwayat konsultasi petani
+        Route::resource('konsultasi', KonsultasiController::class)->only([
+            'index',
+            'show',
+            'destroy'
+        ]);
     });
