@@ -4,10 +4,18 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\GejalaController;
 use App\Http\Controllers\Admin\PenyakitController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\KioskController;
 use Illuminate\Support\Facades\Route;
-// Halaman uji tampilan (Pertemuan 9)
-Route::get('/', function () {
-    return view('uji');
+// ================= KIOSK PETANI (tanpa login) =================
+Route::name('kiosk.')->group(function () {
+    Route::get('/', [KioskController::class, 'home'])->name('home');
+    Route::get('/info', [KioskController::class, 'info'])->name('info');
+    Route::post('/konsultasi/mulai', [KioskController::class, 'mulai'])->name('mulai');
+    Route::get('/konsultasi', [KioskController::class, 'pertanyaan'])->name('pertanyaan');
+    Route::post('/konsultasi/jawab', [KioskController::class, 'jawab'])->name('jawab');
+    Route::post('/konsultasi/kembali', [KioskController::class, 'kembali'])->name('kembali');
+    Route::get('/konsultasi/hasil/{konsultasi}', [KioskController::class, 'hasil'])->name('hasil');
+    Route::get('/konsultasi/ulang', [KioskController::class, 'ulang'])->name('ulang');
 });
 // ================= LOGIN ADMINISTRATOR =================
 Route::middleware('guest')->group(function () {
