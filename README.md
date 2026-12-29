@@ -1,59 +1,131 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+<div align="center">
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+# 🌶️ Sistem Pakar Diagnosa Hama & Penyakit Daun Cabai Rawit
 
-## About Laravel
+Aplikasi web sistem pakar berbasis metode **Backward Chaining** (*goal-driven reasoning*) untuk membantu petani mengidentifikasi hama dan penyakit pada daun tanaman cabai rawit beserta saran pengendaliannya.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-pakar.infinityfreeapp.com-10b981?style=for-the-badge&logo=googlechrome&logoColor=white)](http://pakar.infinityfreeapp.com)
+[![Laravel](https://img.shields.io/badge/Laravel-12.x-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)](https://laravel.com)
+[![PHP](https://img.shields.io/badge/PHP-8.4%2B-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4.x-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![Alpine.js](https://img.shields.io/badge/Alpine.js-3.x-8BC0D0?style=for-the-badge&logo=alpinedotjs&logoColor=white)](https://alpinejs.dev)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 🌐 Live Demo
+**Akses aplikasi secara langsung:** 👉 **[http://pakar.infinityfreeapp.com](http://pakar.infinityfreeapp.com)**
 
-## Learning Laravel
+</div>
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## ✨ Fitur Utama
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 1. Mode Kiosk Petani (Tanpa Login)
+- **Antarmuka Ramah Sentuhan:** Tombol **YA / TIDAK** berukuran besar untuk memudahkan penggunaan di layar sentuh maupun perangkat mobile.
+- **Penelusuran Interaktif (*Backward Chaining*):** Sistem mengajukan pertanyaan gejala secara bertahap berdasarkan hipotesis aturan yang aktif.
+- **Fasilitas Penjelasan (*Explanation Facility*):** Fitur *"Mengapa pertanyaan ini diajukan?"* menampilkan aturan dan dugaan yang sedang dibuktikan, serta jejak penalaran pada halaman hasil.
+- **Ubah Jawaban Sebelumnya:** Petani dapat kembali ke pertanyaan sebelumnya jika salah memilih jawaban.
+- **Katalog Info Hama & Penyakit:** Daftar referensi hama, penyakit, penyebab, deskripsi, dan saran pengendalian.
+- **Auto-Reset Kiosk:** Timer otomatis untuk mengembalikan layar ke halaman awal setelah idle.
 
-## Laravel Sponsors
+### 2. Panel Administrator (Terproteksi Autentikasi & Role)
+- **Dashboard Statistik:** Ringkasan jumlah hama/penyakit, gejala, aturan, grafik penyakit terbanyak, dan tren konsultasi 7 hari terakhir.
+- **Manajemen Basis Pengetahuan:** CRUD lengkap untuk data **Hama & Penyakit**, **Gejala**, serta **Aturan (Rule)** dengan pratinjau aturan `IF ... THEN ...` secara real-time.
+- **Riwayat & Laporan Konsultasi:** Filter berdasarkan penyakit, status diagnosa, dan rentang tanggal, dilengkapi detail jejak penalaran serta fitur cetak laporan.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+---
 
-### Premium Partners
+## 🧠 Cara Kerja Mesin Inferensi
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Mesin inferensi pada `App\Services\BackwardChaining` bekerja secara *goal-driven*:
 
-## Contributing
+```
+1. Ambil aturan (R01, R02, ...) satu per satu sebagai hipotesis.
+2. Periksa setiap gejala (premis) pada bagian IF:
+   ├── Ada gejala dijawab TIDAK  ──▶ Hipotesis gagal, lanjut ke aturan berikutnya.
+   ├── Ada gejala belum dijawab   ──▶ Ajukan pertanyaan gejala tersebut ke pengguna.
+   └── Semua gejala dijawab YA    ──▶ Hipotesis TERBUKTI (diagnosa ditemukan).
+3. Jika seluruh aturan gagal      ──▶ Kembalikan status tidak ditemukan.
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+---
 
-## Code of Conduct
+## 🛠️ Teknologi yang Digunakan
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+| Komponen | Teknologi |
+| :--- | :--- |
+| **Backend** | PHP 8.2+, Laravel 12 |
+| **Otorisasi** | Spatie Laravel Permission |
+| **Frontend** | Blade, Tailwind CSS v4, FlyonUI, Alpine.js |
+| **Build Tool** | Vite |
+| **Database** | MySQL / MariaDB (atau SQLite untuk pengujian) |
 
-## Security Vulnerabilities
+---
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## 🚀 Instalasi Lokal
 
-## License
+1. **Clone repositori & masuk ke folder proyek:**
+   ```bash
+   git clone <url-repositori-anda>
+   cd sistem-pakar
+   ```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+2. **Install dependensi PHP & JavaScript:**
+   ```bash
+   composer install
+   npm install
+   ```
+
+3. **Salin konfigurasi environment & buat application key:**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+
+4. **Atur koneksi database pada file `.env`**, lalu jalankan migrasi & seeder:
+   ```bash
+   php artisan migrate --seed
+   ```
+
+5. **Build asset frontend & jalankan server lokal:**
+   ```bash
+   npm run build
+   php artisan serve
+   ```
+
+---
+
+## 🧪 Pengujian Mesin Inferensi
+
+Proyek ini menyediakan perintah Artisan khusus untuk menguji skenario *Backward Chaining*:
+
+```bash
+# Menjalankan seluruh skenario uji
+php artisan pakar:uji
+
+# Menampilkan urutan pertanyaan tiap skenario
+php artisan pakar:uji --jejak
+```
+
+---
+
+## 📁 Struktur Direktori Inti
+
+```text
+app/
+├── Console/Commands/UjiPakar.php        # Pengujian skenario inferensi via CLI
+├── Http/Controllers/
+│   ├── Admin/                           # Dashboard & CRUD basis pengetahuan
+│   └── KioskController.php              # Alur konsultasi petani
+└── Services/
+    └── BackwardChaining.php             # Mesin inferensi penalaran mundur
+resources/views/
+├── admin/                               # Tampilan panel administrator
+├── kiosk/                               # Tampilan mode kiosk petani
+└── components/                          # Komponen Blade (ikon, konfirmasi hapus)
+```
+
+---
+
+## 📄 Lisensi
+
+Proyek ini menggunakan lisensi [MIT](https://opensource.org/licenses/MIT).
