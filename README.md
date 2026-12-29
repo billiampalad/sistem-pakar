@@ -53,7 +53,7 @@ Mesin inferensi pada `App\Services\BackwardChaining` bekerja secara *goal-driven
 
 | Komponen | Teknologi |
 | :--- | :--- |
-| **Backend** | PHP 8.2+, Laravel 12 |
+| **Backend** | PHP 8.4+, Laravel 12 |
 | **Otorisasi** | Spatie Laravel Permission |
 | **Frontend** | Blade, Tailwind CSS v4, FlyonUI, Alpine.js |
 | **Build Tool** | Vite |
